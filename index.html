@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeywordScope — Resume Keyword Scanner</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/results.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- ── Animated Blob Background ─────────── -->
+  <div class="blob-bg" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+  </div>
+
+  <!-- ── NAVBAR ────────────────────────────── -->
+  <nav class="app-navbar">
+    <div class="container-xl">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="brand">
+          <span class="brand-icon"><i class="bi bi-crosshair2"></i></span>
+          <span class="brand-name">KeywordScope</span>
+        </div>
+        <span class="nav-tagline d-none d-md-block">Resume Intelligence Tool</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────── -->
+  <section class="hero-section">
+    <div class="container-xl">
+      <div class="hero-content">
+        <div class="hero-badge">Beat the bots, land the job</div>
+
+        <h1 class="hero-title">
+          <span class="line-1">Beat the ATS.</span>
+          <span class="line-2">Land the Interview.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Paste a job description and your resume — we'll instantly show which keywords you're missing and exactly how to fix it.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-pill-num">73%</span>
+            <span class="stat-pill-label">resumes filtered by ATS bots</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-num">3×</span>
+            <span class="stat-pill-label">more callbacks with keyword match</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-num">100%</span>
+            <span class="stat-pill-label">offline — no API key needed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INPUT SECTION ─────────────────────── -->
+  <section class="input-section">
+    <div class="container-xl">
+      <div class="input-grid">
+
+        <!-- Job Description Card -->
+        <div class="input-card" id="jd-card">
+          <div class="input-card-header">
+            <div class="input-card-icon jd-icon">
+              <i class="bi bi-briefcase-fill"></i>
+            </div>
+            <div>
+              <h2 class="input-card-title">Job Description</h2>
+              <p class="input-card-sub">Paste the full job posting here</p>
+            </div>
+            <span class="char-counter" id="jd-counter">0 chars</span>
+          </div>
+          <textarea
+            id="job-description"
+            class="input-textarea"
+            placeholder="Paste the job description here...&#10;&#10;e.g. We're looking for a Senior React Developer with TypeScript, Node.js, REST APIs, CI/CD and Agile experience..."
+            spellcheck="false"
+          ></textarea>
+          <div class="input-card-footer">
+            <button class="btn-clear" id="clear-jd"><i class="bi bi-x-circle"></i> Clear</button>
+            <button class="btn-paste" id="paste-jd"><i class="bi bi-clipboard"></i> Paste</button>
+          </div>
+        </div>
+
+        <!-- VS Divider -->
+        <div class="vs-divider">
+          <div class="vs-line"></div>
+          <span class="vs-badge">VS</span>
+          <div class="vs-line"></div>
+        </div>
+
+        <!-- Resume Card -->
+        <div class="input-card" id="resume-card">
+          <div class="input-card-header">
+            <div class="input-card-icon resume-icon">
+              <i class="bi bi-person-lines-fill"></i>
+            </div>
+            <div>
+              <h2 class="input-card-title">Your Resume</h2>
+              <p class="input-card-sub">Paste your resume text here</p>
+            </div>
+            <span class="char-counter" id="resume-counter">0 chars</span>
+          </div>
+          <textarea
+            id="resume-text"
+            class="input-textarea"
+            placeholder="Paste your resume here...&#10;&#10;Include all sections: Summary, Skills, Work Experience, Education, Certifications..."
+            spellcheck="false"
+          ></textarea>
+          <div class="input-card-footer">
+            <button class="btn-clear" id="clear-resume"><i class="bi bi-x-circle"></i> Clear</button>
+            <button class="btn-paste" id="paste-resume"><i class="bi bi-clipboard"></i> Paste</button>
+          </div>
+        </div>
+
+      </div><!-- /input-grid -->
+
+      <!-- Analyze Button -->
+      <div class="analyze-wrapper text-center mt-5">
+        <button class="btn-analyze" id="analyze-btn" disabled>
+          <span class="btn-analyze-inner">
+            <i class="bi bi-cpu-fill me-2"></i>
+            <span id="btn-text">Analyze Keywords</span>
+          </span>
+          <span class="btn-analyze-glow"></span>
+        </button>
+        <p class="analyze-hint" id="analyze-hint">Paste both fields to unlock analysis</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── LOADING ────────────────────────────── -->
+  <section class="loading-section d-none" id="loading-section">
+    <div class="container-xl text-center">
+      <div class="loading-orb float-anim">
+        <div class="orb-ring r1"></div>
+        <div class="orb-ring r2"></div>
+        <div class="orb-ring r3"></div>
+        <i class="bi bi-cpu-fill orb-icon"></i>
+      </div>
+      <p class="loading-title">Scanning your resume ✨</p>
+      <p class="loading-sub" id="loading-msg">Extracting keywords...</p>
+      <div class="loading-steps">
+        <span class="lstep active" id="lstep-1"><i class="bi bi-check-circle-fill"></i> Parsing JD</span>
+        <span class="lstep" id="lstep-2"><i class="bi bi-circle"></i> Extracting</span>
+        <span class="lstep" id="lstep-3"><i class="bi bi-circle"></i> Matching</span>
+        <span class="lstep" id="lstep-4"><i class="bi bi-circle"></i> Scoring</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESULTS ────────────────────────────── -->
+  <section class="results-section d-none" id="results-section">
+    <div class="container-xl">
+
+      <!-- Score Ring -->
+      <div class="results-header text-center mb-5">
+        <p class="results-label">✦ Your Match Score ✦</p>
+        <div class="score-ring-wrapper">
+          <!-- SVG gradient definition -->
+          <svg width="0" height="0" style="position:absolute">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#ff3cac"/>
+                <stop offset="50%"  stop-color="#c44dff"/>
+                <stop offset="100%" stop-color="#4361ee"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <svg class="score-ring" viewBox="0 0 200 200">
+            <circle class="ring-track" cx="100" cy="100" r="80"/>
+            <circle class="ring-fill"  cx="100" cy="100" r="80"
+              id="ring-fill"
+              stroke-dasharray="502.65"
+              stroke-dashoffset="502.65"/>
+          </svg>
+          <div class="score-center">
+            <span class="score-number" id="score-number">0%</span>
+            <span class="score-grade"  id="score-grade">—</span>
+          </div>
+        </div>
+        <p class="score-verdict" id="score-verdict"></p>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-5 stagger" id="stats-row">
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <i class="bi bi-tags-fill stat-icon" style="color:var(--blue)"></i>
+            <div class="stat-val" id="stat-total">0</div>
+            <div class="stat-lbl">Keywords Found</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <i class="bi bi-check2-circle stat-icon" style="color:var(--green)"></i>
+            <div class="stat-val" style="color:var(--green)" id="stat-matched">0</div>
+            <div class="stat-lbl">Matched ✓</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <i class="bi bi-x-circle stat-icon" style="color:var(--pink)"></i>
+            <div class="stat-val" style="color:var(--pink)" id="stat-missing">0</div>
+            <div class="stat-lbl">Missing ✗</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card">
+            <i class="bi bi-exclamation-triangle-fill stat-icon" style="color:var(--yellow)"></i>
+            <div class="stat-val" style="color:var(--yellow)" id="stat-critical">0</div>
+            <div class="stat-lbl">Critical !</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keyword Panels -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="kw-panel">
+            <div class="kw-panel-header missing-header">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              Missing Keywords
+              <span class="kw-count" id="missing-count">0</span>
+            </div>
+            <div class="kw-panel-filters" id="missing-filters"></div>
+            <div class="kw-panel-body" id="missing-keywords"></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="kw-panel">
+            <div class="kw-panel-header matched-header">
+              <i class="bi bi-check-circle-fill"></i>
+              Matched Keywords
+              <span class="kw-count" id="matched-count">0</span>
+            </div>
+            <div class="kw-panel-filters" id="matched-filters"></div>
+            <div class="kw-panel-body" id="matched-keywords"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="suggestions-panel mb-5" id="suggestions-panel">
+        <div class="suggestions-header">
+          <i class="bi bi-lightbulb-fill"></i>
+          How to Add Missing Keywords
+        </div>
+        <div class="suggestions-body" id="suggestions-body"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="results-actions text-center mb-4">
+        <button class="btn-rescan" id="rescan-btn">
+          <i class="bi bi-arrow-repeat me-2"></i>Scan Again
+        </button>
+        <button class="btn-copy-report" id="copy-report-btn">
+          <i class="bi bi-clipboard-check me-2"></i>Copy Report
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <footer class="app-footer">
+    <div class="container-xl">
+      <p>KeywordScope &mdash; 100% offline &mdash; No API key needed &mdash; Built with ♥</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- App JS -->
+  <script src="js/config.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

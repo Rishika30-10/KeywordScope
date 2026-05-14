@@ -1,0 +1,66 @@
+/* ============================================= 
+   animations.css — Playful Keyframes & Helpers
+   ============================================= */
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.6; transform:scale(0.97); }
+}
+
+@keyframes bounceIn {
+  0%   { opacity:0; transform:scale(0.5) rotate(-5deg); }
+  60%  { transform:scale(1.1) rotate(2deg); }
+  80%  { transform:scale(0.95) rotate(-1deg); }
+  100% { opacity:1; transform:scale(1) rotate(0); }
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0); }
+  25%      { transform: rotate(-4deg); }
+  75%      { transform: rotate(4deg); }
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to   { background-position: 200% center; }
+}
+
+/* ── Utility ── */
+.fade-up      { animation: fadeUp 0.4s var(--ease-out) both; }
+.fade-in      { animation: fadeIn 0.35s ease both; }
+.bounce-in    { animation: bounceIn 0.6s var(--ease-spring) both; }
+.float-anim   { animation: float 3s ease-in-out infinite; }
+.pulse-anim   { animation: pulse 1.4s ease-in-out infinite; }
+
+/* ── Stagger ── */
+.stagger > * { animation: fadeUp 0.4s var(--ease-out) both; }
+.stagger > *:nth-child(1)  { animation-delay:0.05s; }
+.stagger > *:nth-child(2)  { animation-delay:0.10s; }
+.stagger > *:nth-child(3)  { animation-delay:0.15s; }
+.stagger > *:nth-child(4)  { animation-delay:0.20s; }
+.stagger > *:nth-child(5)  { animation-delay:0.25s; }
+.stagger > *:nth-child(6)  { animation-delay:0.30s; }
+.stagger > *:nth-child(7)  { animation-delay:0.35s; }
+.stagger > *:nth-child(8)  { animation-delay:0.40s; }
+
+/* ── Score number entrance ── */
+.score-number { animation: bounceIn 0.8s var(--ease-spring) 0.4s both; }

@@ -1,0 +1,71 @@
+/* ============================================= 
+   variables.css — Playful Neon Design Tokens
+   ============================================= */
+
+:root {
+  --bg:           #07070f;
+  --bg-2:         #0d0d1a;
+  --surface:      rgba(255,255,255,0.045);
+  --surface-2:    rgba(255,255,255,0.08);
+  --border:       rgba(255,255,255,0.08);
+  --border-2:     rgba(255,255,255,0.16);
+
+  --pink:    #ff3cac;
+  --purple:  #c44dff;
+  --blue:    #4361ee;
+  --cyan:    #00e5ff;
+  --green:   #06ff8e;
+  --yellow:  #ffe03d;
+  --orange:  #ff7043;
+  --coral:   #ff6b6b;
+
+  --grad-hero:    linear-gradient(135deg, #ff3cac 0%, #c44dff 40%, #4361ee 100%);
+  --grad-btn:     linear-gradient(135deg, #ff3cac, #c44dff 50%, #4361ee);
+  --grad-success: linear-gradient(135deg, #06ff8e, #00e5ff);
+  --grad-danger:  linear-gradient(135deg, #ff3cac, #ff7043);
+  --grad-warn:    linear-gradient(135deg, #ffe03d, #ff7043);
+  --grad-card:    linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 100%);
+
+  --text-white:   #ffffff;
+  --text-soft:    #c8cee8;
+  --text-muted:   #5a6080;
+
+  /* compat aliases */
+  --clr-bg:            var(--bg);
+  --clr-bg-2:          var(--bg-2);
+  --clr-surface:       var(--surface);
+  --clr-surface-2:     var(--surface-2);
+  --clr-border:        var(--border);
+  --clr-border-2:      var(--border-2);
+  --clr-accent:        var(--blue);
+  --clr-accent-2:      var(--cyan);
+  --clr-accent-glow:   rgba(67,97,238,0.45);
+  --clr-success:       var(--green);
+  --clr-success-bg:    rgba(6,255,142,0.1);
+  --clr-danger:        var(--pink);
+  --clr-danger-bg:     rgba(255,60,172,0.1);
+  --clr-warning:       var(--yellow);
+  --clr-warning-bg:    rgba(255,224,61,0.1);
+  --clr-purple:        var(--purple);
+  --clr-purple-bg:     rgba(196,77,255,0.1);
+  --clr-teal:          var(--cyan);
+  --clr-teal-bg:       rgba(0,229,255,0.1);
+  --clr-text-primary:  var(--text-white);
+  --clr-text-secondary:var(--text-soft);
+  --clr-text-muted:    var(--text-muted);
+
+  --font-display: 'Nunito', sans-serif;
+  --font-body:    'Space Grotesk', sans-serif;
+
+  --space-xs:  4px;  --space-sm: 8px;   --space-md: 16px;
+  --space-lg:  24px; --space-xl: 40px;  --space-2xl: 72px;
+
+  --radius-sm:   8px;  --radius-md:  16px;
+  --radius-lg:   24px; --radius-xl:  36px;
+  --radius-pill: 999px;
+
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  --dur-fast: 150ms; --dur-base: 280ms; --dur-slow: 500ms;
+}
